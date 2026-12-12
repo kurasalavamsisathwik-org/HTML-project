@@ -9,7 +9,7 @@
 
   <header>
     <div class="logo-container">
-      <img src="logo.jpg" alt="CaseStore Logo" class="logo"></img>
+      <img src="logo.jpg" alt="CaseStore Logo" class="logo">
     </div>
     <h1>CASESTORE</h1>
     <nav>
@@ -20,238 +20,196 @@
       <a href="login.html">login</a>
     </nav>
   </header>
-  <!-- Promotional Scrolling Banner -->
-<div class="offer-banner">
-    <div class="offer-track">
+  
+  <main>
+    <!-- Promotional Scrolling Banner -->
+    <div class="offer-banner">
+      <div class="offer-track">
         <span>🎁 MEGA SALE – UP TO 50% OFF ON SELECTED CASES</span>
         <span>🚚 FREE SHIPPING ON ORDERS ABOVE ₹799</span>
         <span>🔥 BUY 2 GET 1 FREE – LIMITED TIME OFFER</span>
         <span>🎁 MEGA SALE – UP TO 50% OFF ON SELECTED CASES</span>
         <span>🚚 FREE SHIPPING ON ORDERS ABOVE ₹499</span>
         <span>🔥 BUY 2 GET 1 FREE – LIMITED TIME OFFER</span>
+      </div>
     </div>
-</div>
 
-  <div class="container">
-    <h2>Featured Mobile Cases</h2>
+    <div class="container">
+      <h2>Featured Mobile Cases</h2>
 
-    <div class="product-grid">
-      
-      <!-- Product 1 -->
-      <div class="product-card" id="prod-1">
-        <img src="iphone.jpg" alt="Clear Silicon Case">
-        <h3>Clear Silicon Case</h3>
-        <p class="price">₹299</p>
+      <div class="product-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card" id="prod-1">
+          <a href="product.html?id=1">
+            <img src="iphone18pro.jpg" alt="Clear Silicon Case">
+          </a>
+          <h3>Clear Silicon Case</h3>
+          <p class="price">₹299</p>
 
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #e0e0e0;" onclick="selectColor('prod-1', '#e0e0e0', this)"></div>
-          <div class="color-circle" style="background-color: #87ceeb;" onclick="selectColor('prod-1', '#87ceeb', this)"></div>
-          <div class="color-circle" style="background-color: #98fb98;" onclick="selectColor('prod-1', '#98fb98', this)"></div>
+          <div class="btn-group">
+            <a href="product.html?id=1" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Clear Silicon Case', '299', 'iphone18pro.jpg', 'model-1', 'prod-1')">Add to Cart</button>
+          </div>
         </div>
 
-        <label for="model-1">Phone Model:</label>
-        <select id="model-1">
-          <option>iPhone 16</option>
-          <option>iPhone 16 plus</option>
-          <option>iphone 17 </option>
-          <option>iphone 18</option>
-        </select>
+        <!-- Product 2 -->
+        <div class="product-card" id="prod-2">
+          <a href="product.html?id=2">
+            <img src="iphone 16 pro.jpg" alt="Matte grey Slim Case">
+          </a>
+          <h3>Matte Black Slim Case</h3>
+          <p class="price">₹399</p>
 
-        <div class="btn-group">
-          <a href="product.html?id=1" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Clear Silicon Case', 499, 'iphone.jpg', 'model-1', 'prod-1')">Add to Cart</button>
+          <div class="btn-group">
+            <a href="product.html?id=2" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Matte Black Slim Case', '399', 'iphone 16 pro.jpg', 'model-2', 'prod-2')">Add to Cart</button>
+          </div>
         </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" id="prod-3">
+          <a href="product.html?id=3">
+            <img src="iphone 16 e.jpg" alt="Leather Armor Case">
+          </a>
+          <h3>Leather Armor Case</h3>
+          <p class="price">₹399</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=3" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Leather Armor Case', '399', 'iphone 16 e.jpg', 'model-3', 'prod-3')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" id="prod-4">
+          <a href="product.html?id=4">
+            <img src="iphone.jpg" alt="Carbon Fiber Case">
+          </a>
+          <h3>Carbon Fiber Case</h3>
+          <p class="price">₹499</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=4" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Carbon Fiber Case', '499', 'iphone.jpg', 'model-4', 'prod-4')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" id="prod-5">
+          <a href="product.html?id=5">
+            <img src="iphhone 17.jpg" alt="Gradient Glass Case">
+          </a>
+          <h3>Gradient Glass Case</h3>
+          <p class="price">₹499</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=5" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Gradient Glass Case', '499', 'iphhone 17.jpg', 'model-5', 'prod-5')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" id="prod-6">
+          <a href="product.html?id=6">
+            <img src="iphonenavyblue.jpg" alt="Rugged Defender Case">
+          </a>
+          <h3>Rugged Defender Case</h3>
+          <p class="price">₹599</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=6" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Rugged Defender Case', '599', 'iphone 17 pro.jpg', 'model-6', 'prod-6')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" id="prod-7">
+          <a href="product.html?id=7">
+            <img src="iphoneduo.jpg" alt="Leather Armor Case">
+          </a>
+          <h3>Leather Armor Case</h3>
+          <p class="price">₹999</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=7" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Leather Armor Case', '599', 'blueiphone.jpg', 'model-7', 'prod-7')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card" id="prod-8">
+          <a href="product.html?id=8">
+            <img src="iphone 17 pro.jpg" alt="Leather Armor Case">
+          </a>
+          <h3>Leather Armor Case</h3>
+          <p class="price">₹599</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=8" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Leather Armor Case', '599', 'iphone 17 pro.jpg', 'model-8', 'prod-8')">Add to Cart</button>
+          </div>
+        </div>
+         <!-- Product 9 -->
+        <div class="product-card" id="prod-9">
+          <a href="product.html?id=9">
+            <img src="iphone15.jpg" alt="Leather Armor Case">
+          </a>
+          <h3>Clear Silicon Case</h3>
+          <p class="price">₹299</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=9" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Clear Silicon Case', '299', 'iphone18pro.jpg', 'model-9', 'prod-9')">Add to Cart</button>
+          </div>
+        </div>
+             <!-- Product 10 -->
+        <div class="product-card" id="prod-10">
+          <a href="product.html?id=10">
+            <img src="dietcoke.jpg">
+          </a>
+          <h3>Dietcoke Silicon Case</h3>
+          <p class="price">₹299</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=10" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('dietcoke silicon Case', '499', 'dietcoke.jpg', 'model-10', 'prod-10')">Add to Cart</button>
+          </div>
+        </div>
+ <!-- Product 11 -->
+        <div class="product-card" id="prod-11">
+          <a href="product.html?id=11">
+            <img src="gt650.jpg" alt=Continetal GT 650 Case">
+          </a>
+          <h3>Continetal GT 650 Case</h3>
+          <p class="price">₹399</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=11" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Continetal GT 650 Case', '299', 'gt650.jpg', 'model-11', 'prod-11')">Add to Cart</button>
+          </div>
+        </div>
+ <!-- Product 12 -->
+        <div class="product-card" id="prod-12">
+          <a href="product.html?id=1">
+            <img src="porsche.jpg" alt="Clear Silicon Case">
+          </a>
+          <h3>911 case</h3>
+          <p class="price">₹299</p>
+
+          <div class="btn-group">
+            <a href="product.html?id=12" class="btn btn-secondary">View Details</a>
+            <button class="btn" onclick="addToCart('Clear Silicon Case', '299', 'porsche.jpg', 'model-12', 'prod-12')">Add to Cart</button>
+          </div>
+        </div>
+
+
       </div>
-
-      <!-- Product 2 -->
-      <div class="product-card" id="prod-2">
-        <img src="iphone 16 pro.jpg" alt="Matte Black Slim Case">
-        <h3>Matte Black Slim Case</h3>
-        <p class="price">₹399</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #2b2b2b;" onclick="selectColor('prod-2', '#2b2b2b', this)"></div>
-          <div class="color-circle" style="background-color: #708090;" onclick="selectColor('prod-2', '#708090', this)"></div>
-          <div class="color-circle" style="background-color: #191970;" onclick="selectColor('prod-2', '#191970', this)"></div>
-        </div>
-
-        <label for="model-2">Phone Model:</label>
-        <select id="model-2">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=2" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Matte Black Slim Case', 599, 'iphone 16 pro.jpg', 'model-2', 'prod-2')">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Product 3 -->
-      <div class="product-card" id="prod-3">
-        <img src="iphone 17 pro.jpg" alt="Leather Armor Case">
-        <h3>Leather Armor Case</h3>
-        <p class="price">₹399</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #8b4513;" onclick="selectColor('prod-3', '#8b4513', this)"></div>
-          <div class="color-circle" style="background-color: #000000;" onclick="selectColor('prod-3', '#000000', this)"></div>
-          <div class="color-circle" style="background-color: #d2b48c;" onclick="selectColor('prod-3', '#d2b48c', this)"></div>
-        </div>
-
-        <label for="model-3">Phone Model:</label>
-        <select id="model-3">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=3" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Leather Armor Case', 799, 'iphone 17 pro.jpg', 'model-3', 'prod-3')">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Product 4 -->
-      <div class="product-card" id="prod-4">
-        <img src="iphone.jpg" alt="Carbon Fiber Case">
-        <h3>Carbon Fiber Case</h3>
-        <p class="price">₹499</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #333333;" onclick="selectColor('prod-4', '#333333', this)"></div>
-          <div class="color-circle" style="background-color: #c0c0c0;" onclick="selectColor('prod-4', '#c0c0c0', this)"></div>
-          <div class="color-circle" style="background-color: #ff4500;" onclick="selectColor('prod-4', '#ff4500', this)"></div>
-        </div>
-
-        <label for="model-4">Phone Model:</label>
-        <select id="model-4">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=4" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Carbon Fiber Case', 899, 'iphone.jpg', 'model-4', 'prod-4')">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Product 5 -->
-      <div class="product-card" id="prod-5">
-        <img src="iphone 16 pro.jpg" alt="Gradient Glass Case">
-        <h3>Gradient Glass Case</h3>
-        <p class="price">₹499</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #ff69b4;" onclick="selectColor('prod-5', '#ff69b4', this)"></div>
-          <div class="color-circle" style="background-color: #00ffff;" onclick="selectColor('prod-5', '#00ffff', this)"></div>
-          <div class="color-circle" style="background-color: #dda0dd;" onclick="selectColor('prod-5', '#dda0dd', this)"></div>
-        </div>
-
-        <label for="model-5">Phone Model:</label>
-        <select id="model-5">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=5" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Gradient Glass Case', 699, 'iphone 16 pro.jpg', 'model-5', 'prod-5')">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Product 6 -->
-      <div class="product-card" id="prod-6">
-        <img src="iphone 17 pro.jpg" alt="Rugged Defender Case">
-        <h3>Rugged Defender Case</h3>
-        <p class="price">₹599</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #556b2f;" onclick="selectColor('prod-6', '#556b2f', this)"></div>
-          <div class="color-circle" style="background-color: #4682b4;" onclick="selectColor('prod-6', '#4682b4', this)"></div>
-          <div class="color-circle" style="background-color: #b22222;" onclick="selectColor('prod-6', '#b22222', this)"></div>
-        </div>
-
-        <label for="model-6">Phone Model:</label>
-        <select id="model-6">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=6" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Rugged Defender Case', 999, 'iphone 17 pro.jpg', 'model-6', 'prod-6')">Add to Cart</button>
-        </div>
-      </div>
-      <!-- Product 7 -->
-      <div class="product-card" id="prod-3">
-        <img src="samsungs25ultra.jpg" alt="Leather Armor Case">
-        <h3>Leather Armor Case</h3>
-        <p class="price">₹599</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #8b4513;" onclick="selectColor('prod-7', '#8b4513', this)"></div>
-          <div class="color-circle" style="background-color: #000000;" onclick="selectColor('prod-7', '#000000', this)"></div>
-          <div class="color-circle" style="background-color: #d2b48c;" onclick="selectColor('prod-7', '#d2b48c', this)"></div>
-        </div>
-
-        <label for="model-7">Phone Model:</label>
-        <select id="model-7">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=7" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Leather Armor Case', 799, 'iphone 17 pro.jpg', 'model-7', 'prod-7')">Add to Cart</button>
-        </div>
-      </div>
-       <!-- Product 8 -->
-      <div class="product-card" id="prod-8">
-        <img src="iphone15.jpg" alt="Leather Armor Case">
-        <h3>Leather Armor Case</h3>
-        <p class="price">₹599</p>
-
-        <label>Select Color:</label>
-        <div class="color-picker">
-          <div class="color-circle selected" style="background-color: #8b4513;" onclick="selectColor('prod-7', '#8b4513', this)"></div>
-          <div class="color-circle" style="background-color: #000000;" onclick="selectColor('prod-7', '#000000', this)"></div>
-          <div class="color-circle" style="background-color: #d2b48c;" onclick="selectColor('prod-7', '#d2b48c', this)"></div>
-        </div>
-
-        <label for="model-8">Phone Model:</label>
-        <select id="model-8">
-          <option>iPhone 15 Pro</option>
-          <option>iPhone 14</option>
-          <option>Samsung Galaxy S24</option>
-          <option>Google Pixel 8</option>
-        </select>
-
-        <div class="btn-group">
-          <a href="product.html?id=8" class="btn btn-secondary">View Details</a>
-          <button class="btn" onclick="addToCart('Leather Armor Case', 799, 'iphone 17 pro.jpg', 'model-8', 'prod-8')">Add to Cart</button>
-        </div>
-      </div>
+    </div>
+  </main>
 
   <script>
+    // Store the selected color of each product
     const selectedCardColors = {
       'prod-1': '#e0e0e0',
       'prod-2': '#2b2b2b',
@@ -259,37 +217,102 @@
       'prod-4': '#333333',
       'prod-5': '#ff69b4',
       'prod-6': '#556b2f',
-      'prod-7': '#556b2f',
-      'prod-8': '#556b2f'
+      'prod-7': '#8b4513',
+      'prod-8': '#8b4513',
+      'prod-9': '#e0e0e0',
+      'prod-10':'#e0e0e0'
     };
 
+    // Change selected color
     function selectColor(prodId, color, element) {
       selectedCardColors[prodId] = color;
-      const circles = element.parentElement.getElementsByClassName('color-circle');
-      for (let c of circles) {
-        c.classList.remove('selected');
-      }
+
+      const circles = element.parentElement.querySelectorAll('.color-circle');
+      circles.forEach(circle => {
+        circle.classList.remove('selected');
+      });
+
       element.classList.add('selected');
     }
 
+    // Add product to cart
     function addToCart(name, price, image, modelSelectId, prodId) {
-      const model = document.getElementById(modelSelectId).value;
+      const modelElement = document.getElementById(modelSelectId);
+
+      if (!modelElement) {
+        alert("Please select a valid phone model.");
+        return;
+      }
+
+      const model = modelElement.value;
       const color = selectedCardColors[prodId];
-      const qty = 1;
 
-      const item = { name, price, image, model, color, qty };
+      if (!color) {
+        alert("Please select a product color.");
+        return;
+      }
 
-      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const item = {
+        id: prodId,
+        name: name,
+        price: Number(price),
+        image: image,
+        model: model,
+        color: color,
+        qty: 1
+      };
+
+      let cart = [];
+
+      try {
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (!Array.isArray(cart)) {
+          cart = [];
+        }
+      } catch (error) {
+        cart = [];
+      }
+
       cart.push(item);
       localStorage.setItem("cart", JSON.stringify(cart));
 
-      alert(`${name} (${model}) added to cart!`);
+      alert(name + " successfully added to your cart!");
+      console.log("Updated Cart:", cart);
     }
   </script>
-<div></div>
-  <footer>
-    <p>&copy; 2026 Mobile Case Store. All rights reserved.</p>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>Case<span>Store</span></h2>
+        <p>Style your phone. Protect your world.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Legal Information</h3>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="refund.html">Return & Refund Policy</a>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Customer Support</h3>
+        <p>Need help with your order?</p>
+        <a href="contact.html">Get in Touch →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 CaseStore. All Rights Reserved.</p>
+      <p>Designed with Style & Passion.</p>
+    </div>
   </footer>
-</div>
 </body>
 </html>
