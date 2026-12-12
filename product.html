@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Details - CaseStore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .detail-container {
+      display: flex;
+      gap: 40px;
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 12px;
+      align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      margin: 30px auto;
+    }
+
+    .gallery-container {
+      flex: 0 0 400px;
+    }
+
+    #prod-main-img {
+      width: 100%;
+      height: 420px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #ffffff;
+      display: block;
+    }
+
+    /* Serial Swap Bar */
+    .swap-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f4f5f7;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .swap-btn {
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #000000;
+      color: #C6A56B;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .swap-btn:hover {
+      background: #C6A56B;
+      color: #000000;
+    }
+
+    .swap-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swap-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .swap-dot.active {
+      background: #000000;
+      transform: scale(1.25);
+    }
+
+    .swap-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #333333;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .product-information {
+      flex: 1;
+    }
+
+    #prod-name {
+      font-size: 30px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    #prod-price {
+      font-size: 26px;
+      color: #000000;
+      font-weight: bold;
+      margin: 12px 0 16px;
+    }
+
+    #prod-desc {
+      font-size: 20px;
+      font-weight: 150;
+      font-style: normal;
+      font-family: Georgia;
+      line-height: 1.8;
+      color: #000000;
+      margin-bottom: 22px;
+      max-width: 60ch;
+    }
+
+    .detail-label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 8px;
+    }
+
+    .color-picker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .color-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #ccc;
+      transition: transform 0.2s ease, outline-offset 0.2s ease;
+    }
+
+    .color-circle.selected {
+      outline: 2px solid #007bff;
+      outline-offset: 3px;
+    }
+
+    #model {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 14px;
+    }
+
+    #qty {
+      width: 90px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 25px;
+      }
+
+      .gallery-container {
+        flex: 1;
+        width: 100%;
+      }
+
+      #prod-main-img {
+        height: 300px;
+      }
+
+      #prod-name {
+        font-size: 24px;
+      }
+
+      .product-information {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.jpg" alt="CaseStore Logo" class="logo">
+    </div>
+    <h1>CASESTORE</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About us</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- Main Product Details -->
+  <main class="container">
+    <div class="detail-container" id="detail-box">
+      <div class="gallery-container">
+        <img id="prod-main-img" src="sammple.jpg" alt="Product Image">
+
+        <!-- Serial Swap Bar Below Main Image -->
+        <div class="swap-bar" id="swap-bar">
+          <button type="button" class="swap-btn" id="prev-img-btn" onclick="stepImage(-1)">← Prev</button>
+          <div class="swap-dots" id="swap-dots"></div>
+          <span class="swap-counter" id="swap-counter">1 / 4</span>
+          <button type="button" class="swap-btn" id="next-img-btn" onclick="stepImage(1)">Next →</button>
+        </div>
+      </div>
+
+      <div class="product-information">
+        <h2 id="prod-name">Product Name</h2>
+        <p class="price" id="prod-price">₹0</p>
+        <p id="prod-desc">Product description goes here.</p>
+
+        <label for="color-options" class="detail-label" id="color-label">Select Color:</label>
+        <div class="color-picker" id="color-options"></div>
+
+        <label for="model" class="detail-label">Select Phone Model:</label>
+        <select id="model">
+          <option value="iPhone 13 Pro">iPhone 13 Pro</option>
+          <option value="iPhone 14 Pro">iPhone 14 Pro</option>
+          <option value="iPhone 15 Pro">iPhone 15 Pro</option>
+          <option value="iPhone 16 Pro">iPhone 16 Pro</option>
+        </select>
+
+        <label for="qty" class="detail-label">Quantity:</label>
+        <input type="number" id="qty" value="1" min="1" max="99">
+
+        <br>
+        <button type="button" class="btn" onclick="addDetailedToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>Case<span>Store</span></h2>
+        <p>Style your phone. Protect your world.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Legal Information</h3>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="refund.html">Return & Refund Policy</a>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Customer Support</h3>
+        <p>Need help with your order?</p>
+        <a href="contact.html">Get in Touch →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 CaseStore. All Rights Reserved.</p>
+      <p>Designed with Style & Passion.</p>
+    </div>
+  </footer>
+
+  <!-- Product Data & Gallery Logic -->
+  <script>
+    const sampleGallery = [
+      "sammple.jpg",
+      "sammple.jpg",
+      "sammple.jpg",
+      "sammple.jpg"
+    ];
+
+    const productsData = {
+      "1": {
+        name: "Clear Silicon Case",
+        price: 299,
+        images: ["iphone18pro.jpg"],
+        colors: ["#3D1C24", "#87ceeb", "#98fb98"],
+        description: "High-quality transparent shockproof silicon case with reinforced corners for maximum drop protection."
+      },
+      "2": {
+        name: "Matte Grey Slim Case",
+        price: 399,
+        images: [
+          "iphone 16 pro.jpg",
+          "topview.jpg",
+          "sideview.jpg",
+          "bottomview.jpg",
+          "frontview.jpg"
+        ],
+        colors: ["#ffffff", "#708090", "#191970"],
+        description: "Ultra-thin, premium textured, feather-light matte finish cover featuring a smooth anti-fingerprint grip."
+      },
+      "3": {
+        name: "Leather Armor Case",
+        price: 399,
+        images: ["iphone 16 e.jpg","blueiphonebottomview.jpg","bluerightview.jpg","blueleftview.jpg"],
+        colors: ["#8b4513", "#000000", "#d2b48c"],
+        description: "Premium handcrafted synthetic leather case offering executive style and shock absorption."
+      },
+      "4": {
+        name: "Carbon Fiber Case",
+        price: 499,
+        images: ["iphone.jpg"],
+        colors: ["#333333", "#c0c0c0", "#ff4500"],
+        description: "Rugged military-grade carbon fiber textured case built with extreme impact protection."
+      },
+      "5": {
+        name: "Gradient Glass Case",
+        price: 499,
+        images: ["iphhone 17.jpg"],
+        colors: ["#ff69b4", "#00ffff", "#dda0dd"],
+        description: "Stunning 9H tempered glass backboard with vivid color gradients, glossy finish, and lightweight protection."
+      },
+      "6": {
+        name: "Rugged Defender Case",
+        price: 599,
+        images: ["iphonenavyblue.jpg"],
+        colors: ["#556b2f", "#4682b4", "#ffffff;"],
+        description: "Dual-layer heavy-duty protection with built-in pop-out kickstand and lens cover."
+      },
+      "7": {
+        name: "Leather Armor Case",
+        price: 999,
+        images: ["iphoneduo.jpg","iphoneclose.jpg"],
+        colors: ["#B9A281", "#4682b4", "#b22222"],
+        description: "Premium protective mobile case with a stylish design and durable everyday protection."
+      },
+      "8": {
+        name: "Leather Armor Case",
+        price: 599,
+        images: ["iphone 17 pro.jpg","orangebottomview.jpg","orangesideview.jpg"],
+        colors: ["#556b2f", "#4682b4", "#b22222"],
+        description: "Stylish and durable mobile case designed for everyday protection."
+      },
+      "9": {
+        name: "Dietcoke edition",
+        price: 599,
+        images: ["iphone15.jpg"],
+        colors: ["#556b2f", "#4682b4", "#b22222"],
+        description: "Stylish and durable mobile case designed for everyday protection."
+      },
+      "10": {
+        name: "Dietcoke edition",
+        price: 599,
+        images: ["dietcoke.jpg"],
+        description: "Stylish and made for the Diet Coke lovers, with durable everyday protection."
+      },
+      "11": {
+        name: "Continental GT 650 Case",
+        price: 599,
+        images: ["gt650.jpg"],
+        colors: ["#556b2f", "#4682b4", "#b22222"],
+        description: "Absolutely made for the men not for the kids."
+      },
+      "12": {
+        name: "Leather Armor Case",
+        price: 599,
+        images: ["porsche.jpg"],
+        colors: ["#556b2f", "#4682b4", "#b22222"],
+        description: "Stylish and durable mobile case designed for everyday protection."
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get("id") || "1";
+    const modelParam = urlParams.get("model");
+    const currentProduct = productsData[productId] || productsData["1"];
+
+    const hasColors = Array.isArray(currentProduct.colors) && currentProduct.colors.length > 0;
+    let activeIndex = 0;
+    let selectedImage = currentProduct.images[0];
+    let selectedColor = hasColors ? currentProduct.colors[0] : null;
+
+    function setGalleryIndex(index) {
+      const total = currentProduct.images.length;
+      activeIndex = ((index % total) + total) % total;
+      selectedImage = currentProduct.images[activeIndex];
+
+      const mainImg = document.getElementById("prod-main-img");
+      mainImg.src = selectedImage;
+      mainImg.alt = `${currentProduct.name} - Image ${activeIndex + 1}`;
+
+      document.getElementById("swap-counter").textContent = `${activeIndex + 1} / ${total}`;
+
+      document.querySelectorAll(".swap-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === activeIndex);
+      });
+    }
+
+    function stepImage(direction) {
+      setGalleryIndex(activeIndex + direction);
+    }
+
+    // Populate product details
+    document.getElementById("prod-name").textContent = currentProduct.name;
+    document.getElementById("prod-price").innerHTML = "₹" + currentProduct.price;
+    document.getElementById("prod-desc").textContent = Array.isArray(currentProduct.description)
+      ? currentProduct.description.join(" ")
+      : currentProduct.description;
+
+    // Pre-select model if passed via ?model= in URL
+    if (modelParam) {
+      const modelSelect = document.getElementById("model");
+      const existingOption = Array.from(modelSelect.options).find(opt => opt.value === modelParam);
+      if (existingOption) {
+        modelSelect.value = modelParam;
+      } else {
+        const customOption = document.createElement("option");
+        customOption.value = modelParam;
+        customOption.textContent = modelParam;
+        customOption.selected = true;
+        modelSelect.prepend(customOption);
+      }
+    }
+
+    // Build swap dots
+    const dotsContainer = document.getElementById("swap-dots");
+    dotsContainer.innerHTML = "";
+    currentProduct.images.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "swap-dot";
+      dot.title = `Image ${idx + 1}`;
+      dot.onclick = () => setGalleryIndex(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    setGalleryIndex(0);
+
+    // Build color swatches only when colors exist
+    const colorLabel = document.getElementById("color-label");
+    const colorContainer = document.getElementById("color-options");
+    colorContainer.innerHTML = "";
+
+    if (hasColors) {
+      colorLabel.style.display = "block";
+      colorContainer.style.display = "flex";
+
+      currentProduct.colors.forEach((color, idx) => {
+        const circle = document.createElement("div");
+        circle.className = "color-circle" + (idx === 0 ? " selected" : "");
+        circle.style.backgroundColor = color;
+        circle.title = color;
+
+        circle.onclick = function () {
+          selectedColor = color;
+          document.querySelectorAll(".color-circle").forEach((el) => el.classList.remove("selected"));
+          circle.classList.add("selected");
+        };
+
+        colorContainer.appendChild(circle);
+      });
+    } else {
+      colorLabel.style.display = "none";
+      colorContainer.style.display = "none";
+    }
+
+    function addDetailedToCart() {
+      const model = document.getElementById("model").value;
+      const qty = parseInt(document.getElementById("qty").value, 10);
+
+      if (!qty || qty < 1 || qty > 99) {
+        alert("Please enter a valid quantity between 1 and 99.");
+        return;
+      }
+
+      const item = {
+        id: productId,
+        name: currentProduct.name,
+        price: currentProduct.price,
+        image: selectedImage,
+        model: model,
+        color: selectedColor,
+        qty: qty
+      };
+
+      let cart = [];
+
+      try {
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (!Array.isArray(cart)) cart = [];
+      } catch (e) {
+        cart = [];
+      }
+
+      // Check whether the same product, model and color already exist
+      const existingItem = cart.find(cartItem =>
+        String(cartItem.id) === String(item.id) &&
+        cartItem.model === item.model &&
+        cartItem.color === item.color
+      );
+
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        cart.push(item);
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert(currentProduct.name + " successfully added to your cart!");
+
+      window.location.href = "cart.html";
+    }
+  </script>
+</body>
+</html>

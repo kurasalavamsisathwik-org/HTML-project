@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop stylish, protective mobile cases at CaseStore.">
+  <title>CaseStore — Cases made for your style</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #66717d;
+      --accent: #e86d4a;
+      --cream: #fbf6ef;
+      --line: #e9e3dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.5 Arial, sans-serif;
+      background: #fff;
+    }
+
+    a { color: inherit; }
+
+    header {
+      min-height: 72px;
+      padding: 12px clamp(20px, 6vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 32px);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #424b53;
+      font-size: .94rem;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      padding: clamp(56px, 9vw, 112px) 22px;
+      background:
+        radial-gradient(ellipse at 80% 15%, #f5d9c6 0, transparent 37%),
+        linear-gradient(125deg, #fbf6ef, #f6eee5);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      margin: 22px 0 0;
+      color: #59636c;
+      font-size: 1.1rem;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 25px 0 30px;
+      color: #36414a;
+      font-size: .92rem;
+    }
+
+    .features span::before {
+      content: "✓";
+      margin-right: 8px;
+      color: #23856a;
+      font-weight: 800;
+    }
+
+    .shop-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .18s, background .18s;
+    }
+
+    .shop-button:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .case-shape {
+      width: min(250px, 62vw);
+      aspect-ratio: .52;
+      padding: 14px;
+      border: 8px solid #252a30;
+      border-radius: 42px;
+      background: linear-gradient(145deg, #f59b80, #e4bd9c 48%, #c8836f);
+      box-shadow: 18px 28px 48px #4f3c3333;
+      transform: rotate(9deg);
+    }
+
+    .case-shape::before {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 21px 21px, #20262b 0 8px, transparent 9px),
+        radial-gradient(circle at 44px 21px, #20262b 0 8px, transparent 9px),
+        radial-gradient(circle at 21px 44px, #20262b 0 8px, transparent 9px),
+        #ffffff99;
+    }
+
+    .hero-note {
+      position: absolute;
+      bottom: 15px;
+      right: 4%;
+      padding: 12px 17px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 10px 30px #252a3018;
+      font-weight: 700;
+    }
+
+    .offer-banner {
+      overflow: hidden;
+      background: #202a32;
+      color: white;
+      white-space: nowrap;
+    }
+
+    .offer-track {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 42px;
+      padding: 11px 18px;
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 70px 22px 84px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      letter-spacing: -.04em;
+    }
+
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px #17212b12;
+    }
+
+    .product-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #f7f5f2;
+    }
+
+    .product-info { padding: 16px; }
+    .product-info h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .price { margin: 0 0 14px; font-weight: 800; color: var(--accent); }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      flex: 1;
+      padding: 6px 9px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font: 600 .82rem Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--ink);
+    }
+
+    .btn:hover { opacity: .82; }
+
+    footer {
+      padding: 40px 22px 20px;
+      background: #17212b;
+      color: white;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    footer h2, footer p { margin: 0 0 10px; }
+    footer p, footer a { color: #c7d0d5; }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a { text-decoration: none; }
+
+    .copyright {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid #ffffff26;
+      color: #aeb8be;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .7fr; gap: 20px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav {
+        width: 100%;
+        overflow: auto;
+        gap: 19px;
+        padding: 4px 0;
+      }
+
+      nav a { white-space: nowrap; font-size: .88rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-art { min-height: 250px; }
+      .case-shape { width: 145px; }
+      .hero-note { right: 12%; bottom: 0; }
+
+      .offer-track {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .product-card img { height: 175px; }
+      .btn-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="logo.jpg" alt="">
+      <span>CASESTORE</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#products">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About us</a>
+      <a href="login.html">Log in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Protection with personality</p>
+          <h1 id="hero-title">A better case for your everyday.</h1>
+          <p class="hero-copy">
+            Find a phone case that feels like you. Explore fresh styles made to
+            protect your phone, fit your model, and keep up with wherever the
+            day takes you.
+          </p>
+
+          <div class="features">
+            <span>Styles for every mood</span>
+            <span>Everyday protection</span>
+            <span>Easy online shopping</span>
+          </div>
+
+          <a class="shop-button" href="#products">
+            Shop Now <span aria-hidden="true">&nbsp;→</span>
+          </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="case-shape"></div>
+          <div class="hero-note">Made to match your style ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="offer-banner">
+      <div class="offer-track">
+        <span>🎁 MEGA SALE — UP TO 50% OFF ON SELECTED CASES</span>
+        <span>🚚 FREE SHIPPING ON ORDERS ABOVE ₹799</span>
+        <span>🔥 BUY 2 GET 1 FREE — LIMITED TIME</span>
+      </div>
+    </div>
+
+    <section class="container" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Find your favourite</p>
+          <h2 id="products-title">Featured mobile cases</h2>
+        </div>
+        <p>Choose a look. Make it yours.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" id="prod-1">
+          <img src="iphone18pro.jpg" alt="Clear silicone case">
+          <div class="product-info">
+            <h3>Clear Silicon Case</h3>
+            <p class="price">₹299</p>
+            <div class="btn-group">
+              <a href="product.html?id=1" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Clear Silicon Case', 299, 'iphone18pro.jpg', 'prod-1')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-2">
+          <img src="iphone 16 pro.jpg" alt="Matte black slim case">
+          <div class="product-info">
+            <h3>Matte Black Slim Case</h3>
+            <p class="price">₹399</p>
+            <div class="btn-group">
+              <a href="product.html?id=2" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Matte Black Slim Case', 399, 'iphone 16 pro.jpg', 'prod-2')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-3">
+          <img src="iphone 16 e.jpg" alt="Leather armor case">
+          <div class="product-info">
+            <h3>Leather Armor Case</h3>
+            <p class="price">₹399</p>
+            <div class="btn-group">
+              <a href="product.html?id=3" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Leather Armor Case', 399, 'iphone 16 e.jpg', 'prod-3')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-4">
+          <img src="iphone.jpg" alt="Carbon fiber case">
+          <div class="product-info">
+            <h3>Carbon Fiber Case</h3>
+            <p class="price">₹499</p>
+            <div class="btn-group">
+              <a href="product.html?id=4" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Carbon Fiber Case', 499, 'iphone.jpg', 'prod-4')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-5">
+          <img src="iphhone 17.jpg" alt="Gradient glass case">
+          <div class="product-info">
+            <h3>Gradient Glass Case</h3>
+            <p class="price">₹499</p>
+            <div class="btn-group">
+              <a href="product.html?id=5" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Gradient Glass Case', 499, 'iphhone 17.jpg', 'prod-5')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-6">
+          <img src="iphone 17 pro.jpg" alt="Rugged defender case">
+          <div class="product-info">
+            <h3>Rugged Defender Case</h3>
+            <p class="price">₹599</p>
+            <div class="btn-group">
+              <a href="product.html?id=6" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Rugged Defender Case', 599, 'iphone 17 pro.jpg', 'prod-6')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-7">
+          <img src="blueiphone.jpg" alt="Leather armor case in blue">
+          <div class="product-info">
+            <h3>Leather Armor Case</h3>
+            <p class="price">₹599</p>
+            <div class="btn-group">
+              <a href="product.html?id=7" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Leather Armor Case', 599, 'blueiphone.jpg', 'prod-7')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="prod-8">
+          <img src="iphone15.jpg" alt="Leather armor case">
+          <div class="product-info">
+            <h3>Leather Armor Case</h3>
+            <p class="price">₹599</p>
+            <div class="btn-group">
+              <a href="product.html?id=8" class="btn btn-secondary">View Details</a>
+              <button class="btn" onclick="addToCart('Leather Armor Case', 599, 'iphone15.jpg', 'prod-8')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h2>CaseStore</h2>
+        <p>Style your phone. Protect your world.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Returns</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 CaseStore. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function addToCart(name, price, image, prodId) {
+      const item = {
+        id: prodId,
+        name,
+        price,
+        image,
+        model: "Universal",
+        color: "#e0e0e0",
+        qty: 1
+      };
+
+      let cart = [];
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("cart"));
+        if (Array.isArray(saved)) cart = saved;
+      } catch (_) {
+        // Start with an empty cart if saved data is invalid.
+      }
+
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " successfully added to your cart!");
+    }
+  </script>
+</body>
+</html>
