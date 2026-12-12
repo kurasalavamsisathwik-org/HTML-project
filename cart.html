@@ -1,94 +1,471 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Shopping Cart - CaseStore</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - CaseStore</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CART CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            overflow-x: auto;
+        }
+
+        .container h2 {
+            margin-bottom: 25px;
+        }
+
+        /* CART TABLE */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            min-width: 750px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-table th {
+            background-color: black;
+            color: ivory;
+        }
+
+        .cart-table td {
+            color: #333;
+        }
+
+        /* PRODUCT IMAGE */
+        .cart-product-img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-product-img:hover {
+            transform: scale(1.1);
+        }
+
+        /* PRODUCT NAME */
+        .cart-product-link {
+            color: #222;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .cart-product-link:hover {
+            color: #b8860b;
+            text-decoration: underline;
+        }
+
+        /* QUANTITY BUTTONS */
+        .quantity-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            background: black;
+            color: ivory;
+            border: 1px solid black;
+            padding: 5px 11px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .quantity-controls button:hover {
+            background: ivory;
+            color: black;
+        }
+
+        /* REMOVE BUTTON */
+        .remove-btn {
+            background-color: black;
+            color: #C6A56B;
+            border: 1px solid black;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background-color: #C6A56B;
+            color: black;
+            border: 1px solid #C6A56B;
+        }
+
+        /* CART TOTAL */
+        .cart-total-section {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        .cart-total-section h3 {
+            margin-bottom: 20px;
+        }
+
+        /* CART ACTIONS */
+        .cart-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cart-actions button {
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .clear-btn {
+            background: black;
+            color: #C6A56B;
+            border: 1px solid black;
+        }
+
+        .clear-btn:hover {
+            background: #C6A56B;
+            color: black;
+        }
+
+        .checkout-btn {
+            background: #000000;
+            color: #C6A56B;
+            border: 1px solid #b8860b;
+        }
+
+        .checkout-btn:hover {
+            background: #C6A56B;
+            border-color: #C6A56B;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+            }
+
+            .cart-total-section {
+                text-align: center;
+            }
+
+            .cart-actions {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <header>
-    <h1>CaseStore</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="cart.html">Cart</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+    <!-- HEADER -->
+    <header>
+        <h1>CaseStore</h1>
 
-  <div class="container">
-    <h2>Your Shopping Cart</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About us</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Name</th>
-          <th>Model</th>
-          <th>Color</th>
-          <th>Price</th>
-          <th>Qty</th>
-          <th>Total</th>
-        </tr>
-      </thead>
-      <tbody id="cart-items-container">
-        <!-- Starts completely empty until items are added -->
-      </tbody>
-    </table>
+    <!-- CART SECTION -->
+    <div class="container">
 
-    <div style="text-align: right; margin-top: 20px;">
-      <h3 id="cart-total">Total: ₹0</h3>
-      <br>
-      <button class="btn btn-secondary" style="margin-right: 10px;" onclick="clearCart()">Clear Cart</button>
-      <button class="btn" onclick="alert('Proceeding to checkout...')">Checkout</button>
+        <h2>Your Shopping Cart</h2>
+
+        <table class="cart-table">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Model</th>
+                    <th>Color</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="cart-items-container">
+            </tbody>
+
+        </table>
+
+        <!-- TOTAL AND BUTTONS -->
+        <div class="cart-total-section">
+
+            <h3 id="cart-total">Total: ₹0</h3>
+
+            <div class="cart-actions">
+
+                <button class="clear-btn" onclick="clearCart()">
+                    Clear Cart
+                </button>
+
+                <button class="checkout-btn"
+                    onclick="alert('Proceeding to checkout...')">
+                    Checkout
+                </button>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
 
-  <script>
-    window.onload = function() {
-      let cart = JSON.parse(localStorage.getItem("cart")) || [];
-      const container = document.getElementById("cart-items-container");
-      const totalContainer = document.getElementById("cart-total");
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Mobile Case Store. All rights reserved.</p>
+    </footer>
 
-      if (cart.length === 0) {
-        container.innerHTML = `<tr><td colspan="7" style="color: #777; padding: 30px;">Your cart is empty.</td></tr>`;
-        totalContainer.innerText = "Total: ₹0";
-        return;
-      }
+    <script>
 
-      let html = "";
-      let grandTotal = 0;
+        // DISPLAY CART
+        function displayCart() {
 
-      cart.forEach(item => {
-        let itemTotal = item.price * item.qty;
-        grandTotal += itemTotal;
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        html += `
-          <tr>
-            <td><img src="${item.image}" style="width: 45px; height: 45px; object-fit: cover; border-radius: 4px;"></td>
-            <td>${item.name}</td>
-            <td>${item.model}</td>
-            <td><span style="display:inline-block; width:15px; height:15px; background:${item.color}; border-radius:50%; border:1px solid #ccc; vertical-align:middle;"></span></td>
-            <td>₹${item.price}</td>
-            <td>${item.qty}</td>
-            <td>₹${itemTotal}</td>
-          </tr>
-        `;
-      });
+            const container =
+                document.getElementById("cart-items-container");
 
-      container.innerHTML = html;
-      totalContainer.innerText = `Total: ₹${grandTotal}`;
-    };
+            const totalContainer =
+                document.getElementById("cart-total");
 
-    function clearCart() {
-      localStorage.removeItem("cart");
-      location.reload();
-    }
-  </script>
+            if (cart.length === 0) {
 
-  <footer>
-    <p>&copy; 2026 Mobile Case Store. All rights reserved.</p>
-  </footer>
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-cart">
+                            Your cart is empty.
+                        </td>
+                    </tr>
+                `;
+
+                totalContainer.innerText = "Total: ₹0";
+                return;
+            }
+
+            let html = "";
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+
+                let itemTotal =
+                    Number(item.price) * Number(item.qty);
+
+                grandTotal += itemTotal;
+
+                /*
+                  The product ID is used to open
+                  the correct product details page.
+                */
+
+                let productLink =
+                    "product.html?id=" +
+                    encodeURIComponent(item.id);
+
+                html += `
+                    <tr>
+
+                        <!-- CLICKABLE PRODUCT IMAGE -->
+                        <td>
+                            <a href="${productLink}">
+                                <img
+                                    src="${item.image}"
+                                    alt="${item.name}"
+                                    class="cart-product-img">
+                            </a>
+                        </td>
+
+                        <!-- CLICKABLE PRODUCT NAME -->
+                        <td>
+                            <a
+                                href="${productLink}"
+                                class="cart-product-link">
+                                ${item.name}
+                            </a>
+                        </td>
+                          <!-- CLICKABLE MODEL  NAME -->
+                        <td>
+                            <a
+                                href="${productLink}"
+                                class="cart-product-link">
+                                ${item.model}
+                            </a>
+                        </td>
+
+                      
+
+                        <!-- PRODUCT COLOR -->
+                        <td>
+                            <span style="
+                                display:inline-block;
+                                width:18px;
+                                height:18px;
+                                background:${item.color};
+                                border-radius:50%;
+                                border:1px solid #ccc;
+                                vertical-align:middle;">
+                            </span>
+                        </td>
+
+                        <td>₹${item.price}</td>
+
+                        <!-- QUANTITY CONTROLS -->
+                        <td>
+                            <div class="quantity-controls">
+
+                                <button
+                                    onclick="decreaseQty(${index})">
+                                    -
+                                </button>
+
+                                <span>${item.qty}</span>
+
+                                <button
+                                    onclick="increaseQty(${index})">
+                                    +
+                                </button>
+
+                            </div>
+                        </td>
+
+                        <td>₹${itemTotal}</td>
+
+                        <!-- REMOVE BUTTON -->
+                        <td>
+                            <button
+                                class="remove-btn"
+                                onclick="removeItem(${index})">
+                                Remove
+                            </button>
+                        </td>
+
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            totalContainer.innerText =
+                "Total: ₹" + grandTotal;
+        }
+
+
+        // INCREASE QUANTITY
+        function increaseQty(index) {
+
+            let cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (!cart[index]) return;
+
+            cart[index].qty =
+                Number(cart[index].qty) + 1;
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+        }
+
+
+        // DECREASE QUANTITY
+        function decreaseQty(index) {
+
+            let cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (!cart[index]) return;
+
+            cart[index].qty =
+                Number(cart[index].qty) - 1;
+
+            if (cart[index].qty <= 0) {
+
+                cart.splice(index, 1);
+
+              }
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+        }
+
+
+        // REMOVE PRODUCT
+        function removeItem(index) {
+
+            let cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.splice(index, 1);
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+        }
+
+
+        // CLEAR ENTIRE CART
+        function clearCart() {
+
+            if (confirm("Are you sure you want to clear your cart?")) {
+
+                localStorage.removeItem("cart");
+
+                displayCart();
+            }
+        }
+
+
+        // LOAD CART WHEN PAGE OPENS
+        document.addEventListener(
+            "DOMContentLoaded",
+            displayCart
+        );
+
+    </script>
 
 </body>
 </html>
+```
